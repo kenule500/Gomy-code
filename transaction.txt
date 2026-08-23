@@ -1,0 +1,63 @@
+Part 1 - Transaction Management (Conceptual)
+1.1 Concurrency Issue Identification
+Scenario: Two users transfer money involving the same account
+Transaction A (User A): Transfer $100 from Account 1001 to Account 1002
+**Transaction B** (User B): Transfer $50 from Account 1001 to Account 1003
+
+1.2 Proposed Locking Mechanism
+Solution: Exclusive (Write) Locks
+
+1.3 Pessimistic vs Optimistic Locking
+Recommendation: Pessimistic Locking 
+
+1.4 Schedule Safety Analysis
+Schedule with Two Transactions (Using Pessimistic Locking)
+
+Time	T_A (Transfer 1001→1002)	            T_B (Transfer 1001→1003)	            Locks Held	Safe?
+T1	    X-lock(1001), X-lock(1002)		        X(1001), X(1002)	                    ✅
+T2	    Read 1001($500), Read 1002($200)			
+T3	    Wait for X-lock(1001)	X               (1001) – blocked	                    ❌ Blocked	
+T4	    Calculate: 500-100=400, 200+100=300			
+T5	    Write 1001($400), Write 1002($300)			
+T6	    Commit, Unlock(1001), Unlock(1002)			
+T7		                                        X-lock(1001), X-lock(1003)	            X(1001), X(1003)	✅
+T8		                                        Read 1001($400), Read 1003($1000)		
+T9		                                        Calculate: 400-50=350, 1000+50=1050		
+T10		                                        Write 1001($350), Write 1003($1050)		
+T11		                                        Commit, Unlock(1001), Unlock(1003)		
+
+
+
+
+Part 2 - Distributed Database Planning
+2.1 Horizontal Fragmentation Strategy
+Horizontal Fragmentation of Customers Table
+Goal: Distribute customer data across branches based on branch location.
+
+Strategy: Fragment Customers table by branch_id or home_branch.
+
+2.2 Vertical Fragmentation: Separate Sensitive Data
+Suggested Column for Vertical Separation: email or login_info
+Rationale:
+
+Security: Authentication/contact info (email, password hash) has different access patterns and security requirements than general profile data.
+
+Access frequency: Login info is accessed less frequently than name/balance, so separating it reduces I/O for common queries.
+
+
+
+2.3 Data Replication Across Branches
+What Data Should Be Replicated?
+Data Type	                            Replicate?	              Why
+Customer Basic Info (name, contact)	    ✅ Yes	                Branch staff need to identify customers locally.
+Account Balances	                    ✅ Yes	                Critical for real-time transactions across branches.
+Transaction History	                    ❌ No (Centralized)	    Massive volume; redundancy would be costly.
+Branch Configuration	                ✅ Yes	                Consistency across branches (e.g., interest rates).
+
+
+2.4 Static vs Dynamic Allocation
+Why Dynamic for Transaction History:
+Unpredictable Access Patterns: Customers may transact from any branch (e.g., traveling). Dynamic allocation allows their data to move with them.
+Scalability: New branches can join without manual reconfiguration.
+Load Distribution: High‑volume accounts can be moved to servers with more capacity.
+Disaster Recovery: Failed servers can redirect requests to replicas
