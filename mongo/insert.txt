@@ -1,0 +1,83 @@
+Step 1: Database & Collection Setup
+// Connect to MongoDB (in MongoDB Shell or Compass)
+use contact
+
+
+// Step 2: Insert Documents
+// Insert all contacts
+db.contactlist.insertMany([
+  {
+    last_name: "Ben",
+    first_name: "Moris",
+    email: "ben@gmail.com",
+    age: 26
+  },
+  {
+    last_name: "Kefi",
+    first_name: "Seif",
+    email: "kefi@gmail.com",
+    age: 15
+  },
+  {
+    last_name: "Emilie",
+    first_name: "brouge",
+    email: "emilie.b@gmail.com",
+    age: 40
+  },
+  {
+    last_name: "Alex",
+    first_name: "brown",
+    age: 4
+  },
+  {
+    last_name: "Denzel",
+    first_name: "Washington",
+    age: 3
+  }
+])
+
+// Step 3: Query Execution
+db.contactlist.find().pretty()
+
+2. Display information about one person using their ID
+// Replace with actual ObjectId from your database
+db.contactlist.findOne({ _id: ObjectId("YOUR_OBJECT_ID_HERE") })
+
+// Example:
+db.contactlist.findOne({ _id: ObjectId("67d8f2a1b3c4d5e6f7a8b9c0") })
+
+
+3. Display contacts with age > 18
+db.contactlist.find({ age: { $gt: 18 } }).pretty()
+
+4. Display contacts with age > 18 and name containing "ah"
+// "ah" in either first_name OR last_name (case-insensitive)
+db.contactlist.find({
+  age: { $gt: 18 },
+  $or: [
+    { first_name: { $regex: "ah", $options: "i" } },
+    { last_name: { $regex: "ah", $options: "i" } }
+  ]
+}).pretty()
+
+
+5. Change contact's first name from "Kefi Seif" to "Kefi Anis"
+// Update first_name for the contact with last_name "Kefi" and first_name "Seif"
+db.contactlist.updateOne(
+  { last_name: "Kefi", first_name: "Seif" },
+  { $set: { first_name: "Anis" } }
+)
+
+// Verify the update
+db.contactlist.find({ last_name: "Kefi" })
+
+
+6. Delete contacts aged under 5
+db.contactlist.deleteMany({ age: { $lt: 5 } })
+
+// Verify deletion
+db.contactlist.find().pretty()
+
+
+7. Display all contacts list (final verification)
+db.contactlist.find().pretty()
