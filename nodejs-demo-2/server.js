@@ -5,7 +5,7 @@ const dotenv = require('dotenv');
 const path = require('path');
 
 // Import the User model
-const User = require('./models/User');
+const User = require('./models/user');
 
 // Configure environment variables
 dotenv.config({ path: path.join(__dirname, 'config', '.env') });
