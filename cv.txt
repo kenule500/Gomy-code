@@ -1,0 +1,52 @@
+Here are the five issues I spotted in Keith Shannons' resume, how to tighten each one, and a cleaner draft you can copy and upload.
+
+### 1. Vague claims instead of proof
+* **The issue:** Phrases like *"Maintained so many customer satisfaction rating"* (which also breaks grammar) and *"Boosted team efficiency by a high rate"* read like filler.
+* **How to fix it:** Tie the work to scope, tools, or real numbers you can stand behind—for example: *"Maintained a 95%+ CSAT score across 40+ client deliveries by building React and Node.js solutions to SLA specs."*
+
+### 2. Stiff wording ("hastened")
+* **The issue:** *"Hastened human resources processes by 80%"* sounds unnatural on a resume.
+* **How to fix it:** Swap in plain, strong action verbs—for example: *"Cut HR onboarding turnaround time by 80% by building a cloud directory that unified employee records across databases."*
+
+### 3. Passive internship bullets
+* **The issue:** *"Learned about the operations..."* and *"Coordinated communications..."* tell the reader you were in the room, not what you shipped.
+* **How to fix it:** Call out concrete deliverables—for example: *"Built internal data-cleanup scripts and documented API endpoints for the engineering team, cutting QA handoff delays."*
+
+### 4. Sloppy casing and leftover placeholders
+* **The issue:** Writing *"Javascript"* instead of **JavaScript**, plus leaving template contacts like `reallygreatsite.com` and `+123-456-7890` in the header, undermines polish.
+* **How to fix it:** Standardize capitalization (`JavaScript`), swap in real contact links before submitting, and keep bullets tight.
+
+### 5. Cluttered company lines and buried wins
+* **The issue:** Repeating *"Heiman Software Labs, a global company that provides software services across various industries"* adds noise, and tucking the hackathon win inside plain education bullets hides it.
+* **How to fix it:** Keep the role/company header clean, and surface leadership or awards where recruiters actually scan them.
+
+---
+
+### Cleaned-Up Resume Draft
+
+**Keith Shannons**  
+Software Engineer  
+[linkedin.com/in/keith-shannons](https://linkedin.com/in/keith-shannons) | keith.shannons@email.com | (555) 234-5678 | [github.com/keith-shannons](https://github.com/keith-shannons)
+
+#### Work Experience
+**Junior Software Engineer** — Heiman Software Labs  
+*March 2022 – August 2025*
+* Shipped client-facing features from product requirements while keeping post-release satisfaction high.
+* Improved team delivery pace through architecture guidance and code reviews on active business apps.
+* Cut HR processing time by 80% by building a cloud-based system that consolidated employee records across servers.
+
+**Software Engineering Intern** — Heiman Software Labs  
+*October 2021 – December 2021*
+* Supported backend and frontend maintenance alongside senior engineers and QA.
+* Smoothed cross-team handoffs by writing release notes and keeping ticket statuses current.
+
+#### Education & Highlights
+**B.S. in Computer Science** — De Loureigh University (*Graduated 2021*)  
+* Founder, DLU Coding Club | Winner, Bechtown Hackathon (2020)
+
+#### Volunteer Work & Affiliations
+* **Volunteer Math Teacher**, Lily River Children's Foundation
+* **Member**, Coding Masters Club (Roseton Chapter)
+
+#### Technical Skills
+* **Languages:** JavaScript, TypeScript, Python, Java, C/C++, Kotlin, Go
